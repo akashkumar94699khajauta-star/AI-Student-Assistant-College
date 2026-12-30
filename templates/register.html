@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>AI Student Assistant</h2>
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+    </nav>
+
+    <section class="login-container">
+        <h1>Student Registration</h1>
+
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="/register">
+
+            <label>Student Name</label>
+            <input type="text" name="name"
+                   placeholder="Enter your name" required>
+
+            <label>Email</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   minlength="8"
+                   placeholder="Minimum 8 characters" required>
+
+            <button type="submit" class="btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p style="margin-top: 15px;">
+            Already have an account?
+            <a href="/login" style="color: #38bdf8;">Login</a>
+        </p>
+    </section>
+
+</body>
+</html>

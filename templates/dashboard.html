@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>AI Student Assistant</h2>
+        <a href="/">Home</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <section class="features">
+        <h1>Welcome, {{ student }}!</h1>
+        <p>Welcome to your smart student dashboard.</p>
+    </section>
+
+    <section class="login-container">
+        <h1>Attendance Calculator</h1>
+
+        <form id="attendance-form">
+
+            <label>Total Classes</label>
+            <input type="number" id="total"
+                   min="1" required>
+
+            <label>Classes Attended</label>
+            <input type="number" id="attended"
+                   min="0" required>
+
+            <button type="submit" class="btn">
+                Calculate Attendance
+            </button>
+
+        </form>
+
+        <h2 id="result"></h2>
+    </section>
+
+<section class="login-container">
+    <h1>Marks Prediction</h1>
+
+    <form id="marks-form">
+        <label>Study Hours Per Day</label>
+        <input type="number" id="hours"
+               min="0" max="24" step="0.5" required>
+
+        <label>Attendance Percentage</label>
+        <input type="number" id="percentage"
+               min="0" max="100" required>
+
+        <button type="submit" class="btn">
+            Predict Marks
+        </button>
+    </form>
+
+    <h2 id="marks-result"></h2>
+</section>
+
+<section class="login-container">
+    <h1>Study Suggestions</h1>
+    <p>Marks Prediction mein values bharo, phir Predict Marks par click karo.</p>
+    <p id="study-suggestion" aria-live="polite"></p>
+</section>
+
+<section class="login-container">
+    <h1>Performance Analysis</h1>
+
+    <form id="performance-form">
+
+        <label>Mathematics Marks</label>
+        <input type="number" id="math"
+               min="0" max="100" required>
+
+        <label>Programming Marks</label>
+        <input type="number" id="programming"
+               min="0" max="100" required>
+
+        <label>Database Marks</label>
+        <input type="number" id="database"
+               min="0" max="100" required>
+
+        <label>Artificial Intelligence Marks</label>
+        <input type="number" id="ai"
+               min="0" max="100" required>
+
+        <button type="submit" class="btn">
+            Analyze Performance
+        </button>
+
+    </form>
+
+    <div id="performance-result" aria-live="polite"></div>
+
+    <canvas id="performance-chart"></canvas>
+</section>
+
+    <footer>
+        AI Student Assistant | College Project
+    </footer>
+
+
+    <section id="study-planner-section">
+    <h2>Smart Study Planner</h2>
+
+    <form id="planner-form">
+        <label>Daily Study Hours</label>
+        <input type="number" id="study-hours"
+               min="1" max="16" step="0.5" required>
+        <button type="submit">Generate Study Plan</button>
+    </form>
+
+    <div id="planner-result"></div>
+</section>
+
+<section class="login-container">
+   <h2>AI Study Chatbot </h2>
+    <div id="chat-response" aria-live="polite"></div>
+
+    <form id="chatbot-form">
+        <input type="text" id="chat-message"
+               placeholder="Ask your study question..."
+               required>
+
+        <button type="submit" class="btn">Send</button>
+    </form>
+</section>
+
+<section class="login-container">
+    <h2>Smart AI Study Recommendations</h2>
+
+    <p>
+        Get personalized study suggestions based on
+        your marks and attendance.
+    </p>
+
+    <button type="button" id="recommendation-btn" class="btn">
+        Generate AI Recommendations
+    </button>
+
+    <div id="recommendation-result"
+         aria-live="polite"
+         style="white-space: pre-wrap; margin-top: 20px;">
+    </div>
+</section>
+
+<section class="login-container">
+    <h2>🏆 Student Progress Dashboard</h2>
+
+    <button type="button" id="progress-btn" class="btn">
+        View Progress
+    </button>
+
+    <div id="progress-result" aria-live="polite"
+         style="margin-top: 20px;">
+    </div>
+</section>
+
+<body>
+
+
+    <nav class="dashboard-menu" aria-label="Dashboard navigation">
+        <a href="#attendance-form">📅 Attendance</a>
+        <a href="#marks-form">🎯 Marks Prediction</a>
+        <a href="#performance-form">📊 Performance</a>
+        <a href="#study-planner-section">📚 Study Planner</a>
+        <a href="#chatbot-form">🤖 AI Chatbot</a>
+        <a href="#progress-btn">🏆 Progress</a>
+        <a href="#recommendation-btn">✨ AI Recommendations</a>
+        <a href="#quiz-section">🧠 AI Smart Quiz</a>
+      
+        <a href="#interview-form">🎤 AI Mock Interview</a>
+
+<a href="#career-roadmap-section">🚀 AI Career Roadmap</a>
+<a href="#weak-topic-section">🧠 AI Weak Topic Detector</a>
+<a href="#study-tracker-section">🎯 Daily Study Tracker</a>
+<a href="#study-history-section">📚 Study History</a>
+<a href="#skill-gap-section">🎯 AI Skill Gap Analyzer</a>
+<a href="#resume-analyzer-section">📄 AI Resume Analyzer</a>
+    </nav>
+
+<section class="login-container" id="timetable-section">
+    <h2>📅 Smart Study Timetable</h2>
+
+    <form id="timetable-form">
+        <label for="study-hours">Daily Study Hours</label>
+        <input type="number" id="study-hours"
+               min="1" max="12" step="0.5" required>
+
+        <label for="weak-subject">Weak Subject</label>
+        <select id="weak-subject" required>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Programming">Programming</option>
+            <option value="Database">Database</option>
+            <option value="AI">AI</option>
+        </select>
+
+        <button type="submit" class="btn">
+            Generate Timetable
+        </button>
+    </form>
+
+    <div id="timetable-result" aria-live="polite"></div>
+</section>
+
+<!-- AI Smart Quiz Generator -->
+<section class="login-container" id="quiz-section">
+    <h2>🧠 AI Smart Quiz Generator</h2>
+
+    <form id="quiz-form">
+        <label for="quiz-topic">Enter Topic</label>
+
+        <input type="text"
+               id="quiz-topic"
+               placeholder="Example: DBMS, Python, AI"
+               required>
+
+        <label for="quiz-level">Difficulty Level</label>
+
+        <select id="quiz-level">
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+        </select>
+
+        <button type="submit" class="btn">
+            ✨ Generate AI Quiz
+        </button>
+    </form>
+
+        <div id="quiz-result"></div>
+</section>
+
+<!-- AI Mock Interview -->
+<section class="login-container" id="interview-section">
+    <h2>🎤 AI Mock Interview</h2>
+
+    <form id="interview-form">
+        <label for="job-role">Select Job Role</label>
+
+        <select id="job-role" required>
+            <option value="">Select Job Role</option>
+            <option>Python Developer</option>
+            <option>AI/ML Engineer</option>
+            <option>Frontend Developer</option>
+            <option>Software Developer</option>
+        </select>
+
+        <button type="submit" class="btn">
+            🎤 Start Interview
+        </button>
+    </form>
+
+<button type="button" id="voice-answer-btn">
+    🎤 Speak Answer
+</button>
+<p id="voice-status" aria-live="polite"></p>
+
+    <div id="interview-result"></div>
+</section>
+
+    <div id="quiz-result" aria-live="polite"></div>
+</section>
+
+<!-- AI Career Roadmap -->
+<section class="login-container" id="career-roadmap-section">
+    <h2>🚀 AI Career Roadmap</h2>
+    <p>Generate your personalized career learning plan.</p>
+
+    <form id="career-roadmap-form">
+        <label for="current-skills">Current Skills</label>
+        <input type="text" id="current-skills"
+               placeholder="HTML, CSS, Python"
+               required>
+
+        <label for="target-role">Target Job Role</label>
+        <select id="target-role" required>
+            <option value="">Select Job Role</option>
+            <option>Python Developer</option>
+            <option>Frontend Developer</option>
+            <option>Software Engineer</option>
+            <option>AI/ML Engineer</option>
+            <option>Data Analyst</option>
+        </select>
+
+        <button type="submit">✨ Generate Roadmap</button>
+    </form>
+
+    <div id="career-roadmap-result" aria-live="polite"></div>
+</section>
+
+<!-- AI Weak Topic Detector -->
+<section class="login-container" id="weak-topic-section">
+
+    <h2>🧠 AI Weak Topic Detector</h2>
+
+    <p>
+        Analyse your subject performance and identify
+        areas that need improvement.
+    </p>
+
+    <form id="weak-topic-form">
+
+        <label for="weak-subject">
+            Subject Name
+        </label>
+
+        <input
+            type="text"
+            id="weak-subject"
+            placeholder="Example: DBMS"
+            required
+        >
+
+        <label for="weak-score">
+            Marks Percentage
+        </label>
+
+        <input
+            type="number"
+            id="weak-score"
+            min="0"
+            max="100"
+            placeholder="Example: 45"
+            required
+        >
+
+        <label for="weak-topics">
+            Difficult Topics
+        </label>
+
+        <input
+            type="text"
+            id="weak-topics"
+            placeholder="Normalization, SQL, Joins"
+            required
+        >
+
+        <button type="submit">
+            🔍 Analyse Weak Topics
+        </button>
+
+    </form>
+
+    <div id="weak-topic-result" aria-live="polite"></div>
+
+</section>
+
+<!-- Daily Study Tracker -->
+<section class="login-container" id="study-tracker-section">
+    <h2>🎯 Daily Study Tracker</h2>
+
+    <p>Track your daily learning progress.</p>
+
+    <form id="study-tracker-form">
+        <label for="tracker-subject">Subject Name</label>
+        <input type="text" id="tracker-subject"
+               placeholder="Example: Python" required>
+
+        <label for="tracker-hours">Study Hours</label>
+        <input type="number" id="tracker-hours"
+               min="0.1" max="24" step="0.1"
+               placeholder="Example: 2" required>
+
+        <label for="tracker-goal">Daily Target Hours</label>
+        <input type="number" id="tracker-goal"
+               min="0.1" max="24" step="0.1"
+               placeholder="Example: 4" required>
+
+        <button type="submit">📊 Track Progress</button>
+    </form>
+
+    <div id="study-tracker-result" aria-live="polite"></div>
+</section>
+
+<!-- Study History -->
+<section class="login-container" id="study-history-section">
+    <h2>📚 Study History</h2>
+
+    <p>View your previously saved study progress.</p>
+
+    <button type="button" id="load-history-btn">
+        📊 View Study History
+    </button>
+
+    <div id="study-history-result" aria-live="polite"></div>
+</section>
+
+<!-- AI Skill Gap Analyzer -->
+<section class="login-container" id="skill-gap-section">
+
+    <h2>🎯 AI Skill Gap Analyzer</h2>
+
+    <form id="skill-gap-form">
+
+        <label for="gap-current-skills">Current Skills</label>
+        <input type="text"
+               id="gap-current-skills"
+               placeholder="HTML, CSS, Python"
+               required>
+
+        <label for="gap-target-role">Target Job Role</label>
+        <input type="text"
+               id="gap-target-role"
+               placeholder="AI/ML Engineer"
+               required>
+
+        <button type="submit" class="btn">
+            Analyze Skills
+        </button>
+
+    </form>
+
+    <div id="skill-match-container" style="display: none;">
+
+        <h3>🎯 Skill Match Score</h3>
+
+        <div class="skill-progress-track">
+            <div id="skill-progress-fill"></div>
+        </div>
+
+        <p id="skill-match-percent">0%</p>
+
+    </div>
+
+    <div id="skill-gap-result" aria-live="polite"></div>
+
+</section>
+
+<!-- AI Resume Analyzer -->
+<section class="login-container" id="resume-analyzer-section">
+
+    <h2>📄 AI Resume Analyzer</h2>
+
+    <p>Upload your PDF resume for AI analysis.</p>
+
+    <form id="resume-analyzer-form"
+          enctype="multipart/form-data">
+
+        <label for="resume-file">Upload Resume (PDF)</label>
+
+        <input type="file"
+               id="resume-file"
+               accept=".pdf,application/pdf"
+               required>
+
+        <label for="resume-role">Target Job Role</label>
+
+        <select id="resume-role" required>
+            <option value="">Select Job Role</option>
+            <option>Python Developer</option>
+            <option>Frontend Developer</option>
+            <option>AI/ML Engineer</option>
+            <option>Software Developer</option>
+            <option>Data Analyst</option>
+        </select>
+
+        <button type="submit" class="btn">
+            🔍 Analyze Resume
+        </button>
+
+    </form>
+
+    <div id="resume-analyzer-result"
+         aria-live="polite"></div>
+
+</section>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
