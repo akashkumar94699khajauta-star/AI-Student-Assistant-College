@@ -22,7 +22,7 @@ client = genai.Client(
 )
 
 app = Flask(__name__)
-app.secret_key = secrets.token_hex(32)
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 # Load trained AI model
 model = joblib.load("marks_model.pkl")
