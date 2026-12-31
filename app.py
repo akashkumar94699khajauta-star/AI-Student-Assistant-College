@@ -117,7 +117,7 @@ def login():
             session.clear()
             session["student"] = student[0]
             session["email"] = email
-            #send_login_email(email, student[0])
+           
             return redirect(url_for("dashboard"))
 
         error = "Invalid email or password."
